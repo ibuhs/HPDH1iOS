@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class Hpdh1App : public rex::app::TitleApp {
  public:
   Hpdh1App() : TitleApp("hpdh1", kPPCImageConfig) {
-    hpdh1::PreferSynchronousShaderCompilation();
+    // HPDH1_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("HPDH1_BACKGROUND_SHADERS");
+    hpdh1::ConfigureShaders(background ? *background == '1' : hpdh1::kBackgroundByDefault);
   }
 
  protected:
